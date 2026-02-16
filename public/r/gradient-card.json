@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradient-card",
+  "title": "Gradient Card",
+  "description": "A card with a soft 3D gradient background effect. Themeable via CSS custom properties.",
+  "registryDependencies": [
+    "card"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/gradient-card/gradient-card.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Card } from \"@/components/ui/card\";\nimport { cn } from \"@/lib/utils\";\n\ntype CSSVars = Record<string, string>;\n\nconst gradientVariants: Record<string, CSSVars> = {\n  subtle: {\n    \"--gradient-opacity\": \"0.08\",\n    \"--gradient-blur\": \"80px\",\n  },\n  medium: {\n    \"--gradient-opacity\": \"0.15\",\n    \"--gradient-blur\": \"60px\",\n  },\n  bold: {\n    \"--gradient-opacity\": \"0.25\",\n    \"--gradient-blur\": \"40px\",\n  },\n};\n\nexport interface GradientCardProps extends React.ComponentProps<typeof Card> {\n  variant?: \"subtle\" | \"medium\" | \"bold\";\n}\n\nexport function GradientCard({\n  variant = \"medium\",\n  className,\n  children,\n  ...props\n}: GradientCardProps) {\n  const vars = gradientVariants[variant];\n\n  const style: React.CSSProperties & CSSVars = {\n    \"--gc-stop-1\": \"var(--gradient-stop-1, oklch(0.7 0.15 250))\",\n    \"--gc-stop-2\": \"var(--gradient-stop-2, oklch(0.75 0.12 300))\",\n    \"--gc-stop-3\": \"var(--gradient-stop-3, oklch(0.8 0.1 350))\",\n    ...vars,\n  };\n\n  return (\n    <Card\n      className={cn(\"relative overflow-hidden\", className)}\n      style={style}\n      {...props}\n    >\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0\"\n        style={{\n          background: `\n            radial-gradient(ellipse 80% 60% at 20% 30%, var(--gc-stop-1), transparent),\n            radial-gradient(ellipse 60% 80% at 80% 70%, var(--gc-stop-2), transparent),\n            radial-gradient(ellipse 70% 50% at 50% 50%, var(--gc-stop-3), transparent)\n          `,\n          opacity: \"var(--gradient-opacity)\",\n          filter: \"blur(var(--gradient-blur))\",\n        } as React.CSSProperties}\n      />\n      <div className=\"relative\">{children}</div>\n    </Card>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

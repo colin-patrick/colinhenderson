@@ -1,0 +1,10 @@
+{
+  "title": "Custom shadcn Registry",
+  "description": "A browseable, installable component registry built on shadcn/ui — the site's design system is the experiment.",
+  "date": "2026-02-15",
+  "type": "experiment",
+  "tags": ["design-systems", "shadcn", "components", "registry"],
+  "status": "in-progress",
+  "featured": true,
+  "experienceUrl": "/registry"
+}

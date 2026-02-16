@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "lab",
+  "homepage": "https://localhost:3000",
+  "items": [
+    {
+      "name": "gradient-card",
+      "type": "registry:component",
+      "title": "Gradient Card",
+      "description": "A card with a soft 3D gradient background effect. Themeable via CSS custom properties.",
+      "registryDependencies": ["card"],
+      "files": [
+        {
+          "path": "registry/new-york/gradient-card/gradient-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Hello World",
+  "description": "The first experiment. A starting point.",
+  "date": "2026-02-15",
+  "type": "experiment",
+  "tags": ["meta"],
+  "status": "in-progress",
+  "featured": false
+}

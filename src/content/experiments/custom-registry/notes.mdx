@@ -1,0 +1,9 @@
+# Custom shadcn Registry
+
+A shadcn registry is a way to package and distribute UI components that integrate directly with the shadcn/ui ecosystem. Rather than publishing an npm package, you serve component definitions as static JSON files. Anyone can install them into their project with a single CLI command — `npx shadcn add <url>` — and the tooling handles dependency resolution, file placement, and Tailwind configuration automatically.
+
+Building a custom registry is an interesting design systems exercise because it forces you to think about component boundaries differently. Each component needs to be self-contained enough to drop into any shadcn-based project, but flexible enough to adapt to that project's theme. CSS custom properties become the primary theming interface, and the registry schema itself becomes a form of documentation.
+
+This site's registry is the design system. The components used to build the site are the same components published in the registry. There's no separate "library" — the source of truth lives in `registry/new-york/` and gets built into installable JSON artifacts at `public/r/`. If a component works here, it works anywhere.
+
+The registry page at [/registry](/registry) shows each component with a live preview, the full source code with syntax highlighting, and the install command. It reads directly from the `registry.json` manifest, so it stays in sync with what's actually published.
